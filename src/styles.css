@@ -79,6 +79,8 @@
    ========================================================= */
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
+/* The window itself never scrolls: without this, macOS lets a sideways swipe drag the whole page. */
+html, body { overflow: hidden; overscroll-behavior: none; }
 body {
   font-family: var(--font);
   font-size: 14px;
