@@ -1,0 +1,79 @@
+/* =========================================================
+   Notes
+   ========================================================= */
+.todos { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tn-head { position: relative; height: 52px; flex-shrink: 0; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.tn-title { min-width: 0; pointer-events: none; }
+.tn-title h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tn-title span { display: block; font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.tn-seg { position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; gap: 1px; padding: 2px; border-radius: 7px; background: var(--bg-active); }
+.tn-seg button { height: 22px; padding: 0 12px; border-radius: 5px; font-size: 12.5px; color: var(--fg-2); white-space: nowrap; }
+.tn-seg button:hover { color: var(--fg); }
+.tn-seg button.on { background: var(--bg-elev); color: var(--fg); box-shadow: 0 0 0 .5px var(--line-strong), 0 1px 1px rgba(0,0,0,.05); }
+
+.tn-body { flex: 1; min-height: 0; overflow-y: auto; padding: 26px 20px 48px; }
+.tn-col { max-width: 760px; margin: 0 auto; }
+
+.tn-add { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--bg-elev); color: var(--fg-3); cursor: text; }
+.tn-add:focus-within { border-color: var(--line-focus); }
+.tn-add input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--fg); }
+.tn-add input::placeholder { color: var(--fg-3); }
+.tn-add kbd { white-space: nowrap; }
+
+.tn-h { display: flex; align-items: center; gap: 6px; margin: 26px 4px 8px; font-size: 13px; font-weight: 600; }
+.tn-h span { font-weight: 400; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.tn-h.fold { font-weight: 500; color: var(--fg-3); margin-left: 0; padding: 2px 4px; border-radius: var(--r-sm); }
+.tn-h.fold:hover { color: var(--fg); }
+.tn-chev { transition: transform .12s; }
+.tn-chev.open { transform: rotate(90deg); }
+
+.tn-list { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-elev); overflow: hidden; }
+.tn-row { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 8px 0 12px; border-top: 1px solid var(--line); }
+.tn-row:first-child { border-top: 0; }
+.tn-row:hover, .tn-row:focus-within { background: var(--bg-hover); }
+.tn-row.editing { background: var(--bg-elev); box-shadow: inset 0 0 0 1px var(--line-focus); }
+.tn-check { width: 16px; height: 16px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--fg-4); color: var(--bg); }
+.tn-check:hover { border-color: var(--fg-2); }
+.tn-row.done .tn-check { background: var(--fg-3); border-color: var(--fg-3); }
+.tn-text { flex: 1; min-width: 0; height: 38px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--fg); font: inherit; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: text; }
+.tn-row.done .tn-text { color: var(--fg-3); text-decoration: line-through; }
+.tn-chip { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 1; min-width: 0; max-width: 240px; height: 24px; padding: 0 6px; border-radius: var(--r-sm); color: var(--blue); font-size: 12.5px; }
+.tn-chip svg { flex-shrink: 0; }
+.tn-chip span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tn-chip:hover { background: var(--bg-active); }
+.tn-row.done .tn-chip { color: var(--fg-3); }
+/* Shown on the row under the pointer, and while the keyboard is in it. */
+.tn-act { display: none; align-items: center; gap: 2px; flex-shrink: 0; }
+.tn-row:hover .tn-act, .tn-row:focus-within .tn-act { display: flex; }
+.tn-send { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: var(--r-sm); color: var(--blue); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.tn-send:hover { background: var(--bg-active); }
+.tn-none { padding: 10px 4px; font-size: 13px; color: var(--fg-3); }
+.tn-empty { margin-top: 56px; text-align: center; color: var(--fg-3); }
+.tn-empty b { display: block; margin-bottom: 2px; font-weight: 500; color: var(--fg-2); }
+
+.tn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.tn-card { height: 128px; display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-elev); text-align: left; overflow: hidden; cursor: pointer; }
+.tn-card:hover { border-color: var(--line-focus); }
+.tn-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.tn-card b { flex-shrink: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tn-card small { flex-shrink: 0; font-size: 12px; color: var(--fg-4); }
+/* The note's text, small and cut: a card is a glimpse, the editor shows it all. */
+.tn-card-md { flex: 1; min-height: 0; overflow: hidden; font-size: 12.5px; line-height: 1.45; color: var(--fg-2); pointer-events: none; }
+.tn-card-md p, .tn-card-md ul, .tn-card-md ol, .tn-card-md blockquote, .tn-card-md pre { margin: 0 0 4px; }
+.tn-card-md h1, .tn-card-md h2, .tn-card-md h3, .tn-card-md h4 { margin: 0 0 2px; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+.tn-card-md .md-block { margin: 0 0 4px; }
+.tn-card-md .md-copy { display: none; }
+.tn-card-md ul, .tn-card-md ol { padding-left: 16px; }
+.tn-card-md li { margin: 0; }
+.tn-card.new { align-items: center; justify-content: center; gap: 6px; border-style: dashed; background: transparent; color: var(--fg-3); }
+.tn-card.new:hover { color: var(--fg); }
+
+.overlay.tn-overlay { padding-top: 10vh; }
+.dialog.tn-note { width: 640px; max-width: calc(100vw - 48px); height: 64vh; max-height: 640px; display: flex; flex-direction: column; }
+.tn-note-head { display: flex; align-items: center; gap: 4px; padding: 12px 12px 4px 18px; }
+.tn-note-title { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 17px; font-weight: 600; letter-spacing: -0.012em; }
+.tn-note-title::placeholder { color: var(--fg-4); }
+.tn-note-body { flex: 1; min-height: 0; resize: none; border: 0; outline: 0; background: transparent; padding: 6px 18px 12px; font: inherit; line-height: 1.55; color: var(--fg); }
+.tn-note-body::placeholder { color: var(--fg-4); }
+.tn-note-foot { display: flex; align-items: center; padding: 9px 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--fg-4); }
+.tn-note-foot span { flex: 1; }

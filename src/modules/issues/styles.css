@@ -1,0 +1,85 @@
+/* =========================================================
+   Issues & feedback
+   ========================================================= */
+.issues { flex: 1; min-width: 0; display: flex; }
+.is-list { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.issues.split .is-list { flex: none; width: 440px; border-right: 1px solid var(--line); }
+.is-search { display: flex; align-items: center; gap: 6px; width: 240px; height: 28px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r); color: var(--fg-3); }
+.is-search:focus-within { border-color: var(--line-focus); }
+.is-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 13px; }
+.is-search input::placeholder { color: var(--fg-4); }
+.is-seg { display: inline-flex; gap: 1px; padding: 2px; border-radius: 7px; background: var(--bg-active); }
+.is-seg button { height: 22px; padding: 0 9px; border-radius: 5px; font-size: 13px; color: var(--fg-2); }
+.is-seg button.on { background: var(--bg-elev); color: var(--fg); box-shadow: 0 0 0 .5px var(--line-strong), 0 1px 1px rgba(0,0,0,.05); }
+.is-synced { font-size: 12.5px; color: var(--fg-3); white-space: nowrap; }
+.issues .ib-head h2 { white-space: nowrap; }
+/* Beside an open issue the list is narrow: only the search and New issue stay in its header. */
+.issues.split .ib-head .is-search { flex: 1; width: auto; min-width: 0; }
+.issues.split .ib-head .is-seg, .issues.split .ib-head .is-select, .issues.split .ib-head .is-synced, .issues.split .ib-head .is-refresh, .issues.split .ib-head .spacer { display: none; }
+
+.is-banner { display: flex; align-items: center; gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--line); background: var(--bg-sidebar); font-size: 13px; color: var(--fg-2); }
+.is-banner > span { flex: 1; min-width: 0; }
+.is-banner b { font-weight: 600; color: var(--fg); }
+.is-banner.warn { background: color-mix(in srgb, var(--amber) 9%, transparent); border-bottom-color: color-mix(in srgb, var(--amber) 25%, transparent); }
+
+.is-rows { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+.is-group-head { display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; padding: 0 16px; background: var(--bg-sidebar); border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; cursor: default; }
+.is-group-head:not(:disabled) { cursor: pointer; }
+.is-group-head:disabled { opacity: 1; }
+.is-n { font-weight: 400; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.is-chev { color: var(--fg-3); transition: transform .12s; }
+.is-chev.open { transform: rotate(90deg); }
+.is-row { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line); cursor: default; }
+.is-row:hover { background: var(--bg-hover); }
+.is-row.on { background: var(--bg-active); }
+.is-dot { width: 14px; height: 14px; flex-shrink: 0; border-radius: 50%; border: 1.75px solid var(--fg-4); }
+.is-dot.doing { border-color: var(--amber); background: linear-gradient(90deg, var(--amber) 50%, transparent 50%); }
+.is-dot.done { border-color: var(--green); background: var(--green); }
+.is-src { flex-shrink: 0; width: 54px; padding: 1px 0; text-align: center; font-size: 11.5px; color: var(--fg-2); border-radius: var(--r-sm); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.is-key { flex-shrink: 0; width: 104px; font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--fg-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.is-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.is-labels { display: flex; gap: 4px; flex-shrink: 0; }
+.is-label { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 11px; font-size: 12px; color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line-strong); white-space: nowrap; }
+.is-label i { width: 7px; height: 7px; border-radius: 50%; }
+.is-label button { display: grid; place-items: center; margin-right: -3px; color: var(--fg-3); border-radius: 50%; }
+.is-label button:hover { color: var(--fg); }
+.is-label.add { color: var(--fg-3); box-shadow: inset 0 0 0 1px var(--line-strong); border: 0; }
+.is-label.add:hover { color: var(--fg); }
+.is-badge { flex-shrink: 0; padding: 1px 7px; border-radius: var(--r-sm); font-size: 12px; color: var(--green); background: var(--add-bg); white-space: nowrap; }
+.is-facts { flex-shrink: 0; width: 150px; text-align: right; font-size: 12.5px; color: var(--fg-3); white-space: nowrap; }
+.is-age { flex-shrink: 0; width: 36px; text-align: right; font-size: 12.5px; color: var(--fg-4); }
+.is-start { display: none; flex-shrink: 0; }
+.is-row:hover .is-start, .is-row:focus-within .is-start { display: inline-flex; }
+.issues.split .is-src, .issues.split .is-labels, .issues.split .is-facts, .issues.split .is-start, .issues.split .is-row .is-badge { display: none !important; }
+.issues.split .is-key { width: 92px; }
+/* The session started from an issue, and back. */
+.is-sess-link { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 34px; height: 22px; border-radius: var(--r-sm); font-size: 12px; color: var(--fg-3); font-variant-numeric: tabular-nums; }
+.is-sess-link:hover { background: var(--bg-active); color: var(--fg); }
+.is-sess-link.none { pointer-events: none; }
+.issue-link { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 7px; margin-left: 6px; border: 1px solid var(--line); border-radius: var(--r-sm); font-family: var(--mono); font-size: 12px; letter-spacing: 0; color: var(--fg-3); }
+.issue-link:hover { background: var(--bg-hover); color: var(--fg); }
+.issue-link .is-dot { width: 10px; height: 10px; border-width: 1.5px; }
+
+.is-detail { flex: 1; min-width: 0; overflow-y: auto; padding: 14px 28px 40px; }
+.is-d-top { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+.is-d-src { font-size: 13px; color: var(--fg-3); }
+.is-d-title { margin: 10px 0 14px; font-size: 19px; font-weight: 600; letter-spacing: -0.018em; overflow-wrap: anywhere; }
+.is-d-title-input { width: 100%; margin: 8px 0 12px; height: 36px; padding: 0 10px; font-size: 17px; font-weight: 600; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--bg); outline: 0; }
+.is-props { display: grid; grid-template-columns: 96px 1fr; row-gap: 8px; align-items: center; margin: 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.is-props dt { color: var(--fg-3); }
+.is-props dd { margin: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.is-h { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 8px; font-size: 13px; font-weight: 600; }
+.is-sessions { display: flex; flex-direction: column; gap: 6px; }
+.is-session { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); text-align: left; }
+.is-session:hover { background: var(--bg-hover); }
+.is-session .is-facts { width: auto; }
+.is-md { font-size: 14.5px; }
+.is-md .md-code { font-size: 12.5px; overflow-x: auto; }
+.is-note { margin: 0; font-size: 13px; color: var(--fg-3); }
+.is-note.err { margin-top: 8px; color: var(--red); }
+.is-note.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--line); }
+.is-d-body-input { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--bg); outline: 0; resize: vertical; font-size: 14px; line-height: 1.5; }
+.is-d-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+.is-picker { top: 28px; left: 0; width: 240px; max-height: 300px; overflow-y: auto; }
+.is-picker input { width: 100%; height: 28px; margin-bottom: 4px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); outline: 0; font-size: 13px; }
+.is-swatch { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }

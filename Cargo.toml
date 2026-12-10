@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/buli-daemon", "src-tauri"]
+
+[profile.dev]
+debug = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+# Cargo strips debuginfo by default when it is off, and this macOS's dyld rejects the result
+# ("mis-aligned LINKEDIT string pool"): proc-macros then fail to load and binaries may not start.
+strip = false
+
+[profile.release.build-override]
+strip = false

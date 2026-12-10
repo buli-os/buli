@@ -1,0 +1,23 @@
+[package]
+name = "buli"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Buli desktop shell"
+build = "build.rs"
+
+[[bin]]
+name = "buli"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.7.6", features = [] }
+
+[dependencies]
+libc = "0.2.191"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+# `unstable`: child webviews, for the in-app browser of the side panel.
+tauri = { version = "2.12.7", features = ["unstable"] }
+tauri-plugin-dialog = "2.8.4"
