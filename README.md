@@ -19,6 +19,8 @@
   <a href="#-quick-start"><strong>Start yours »</strong></a>
   <br />
   <br />
+  <a href="#-the-sdlc-rebuilt-for-agents">The SDLC</a>
+  ·
   <a href="#-make-it-yours">Make it yours</a>
   ·
   <a href="#-how-it-fits-together">Architecture</a>
@@ -54,6 +56,83 @@ agent, and change until it is yours:
 
 There is no plugin store and no extension API to wait for. The extension API is the source code.
 
+## 🔁 The SDLC, rebuilt for agents
+
+**This is the heart of Buli.** Agents write code in minutes. Deciding what to build, checking it and
+shipping it still run at human speed. Let an agent loose without a process and you get a large diff,
+built on a guess about what you meant, that someone has to read line by line.
+
+Buli turns the software development lifecycle into something you can click through. It is inspired by
+Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook),
+and built around its central idea:
+
+> Every stage commits an artifact the next stage can read.
+
+Claude does the work of each phase and hands you something short to judge: an intent, a spec, a
+list of findings. You correct it while it is still a paragraph, not two thousand lines of code.
+
+```mermaid
+flowchart LR
+    idea(["💡 Idea or issue"]) --> plan["<b>Plan</b><br/>intent.md"]
+    plan -->|"✋ you approve"| design["<b>Design</b><br/>spec.md, mockups"]
+    design -->|"✋ you approve"| build["<b>Build</b><br/>plan.md, code, tests"]
+    build -->|"✋ you approve"| review["<b>Review</b><br/>findings, tests"]
+    review -->|"✋ you approve"| summary["<b>Summary</b><br/>summary.md"]
+    summary --> ship(["🚢 Ship"])
+    ship -.->|"what you learn starts the next one"| idea
+```
+
+| Phase | What Claude does | What you decide |
+|---|---|---|
+| 🎯 **Plan** | Asks what an analyst would ask, then writes `intent.md`: the problem, the expected outcome, who is affected, the constraints, the open questions | Is this the right problem? |
+| 📐 **Design** | Writes `spec.md`: the approach, the decisions, the concerns it wants you to see. Draws mockups when there is a screen | Is this the right solution? |
+| 🔨 **Build** | Writes `plan.md`: the files, the order, the tests that will prove it. Then codes, runs the tests and shows their real output | Is it ready to be reviewed? |
+| 🔍 **Review** | Reviews the whole branch as a strict reviewer: findings ranked by severity, possible regressions, performance. Lists what only a person can check | Do the findings matter? Do the manual tests pass? |
+| 📦 **Summary** | Writes what changed, why, and how to check it | Commit, push, open the pull request, merge |
+
+### What makes it hold
+
+- ✋ **Only you open a gate.** Claude can ask to move on, never approve itself. Approve, or request
+  changes with a note and it revises the phase.
+- 🚧 **No code before Build.** During Plan and Design, the daemon turns down Claude's editing
+  tools. It is a check in the code, not only a polite request in a prompt.
+- 🧾 **The trail is in git.** When you approve a phase, its document is committed under `intent/`, on
+  the branch of the change. Months later, the reason is still next to the code.
+- 🧪 **Proof before opinion.** Entering Review starts your end-to-end tests on their own, if the
+  repository has some. You cannot approve it while a manual test is unchecked.
+- 🧠 **One conversation from idea to summary.** There is no handoff to a new agent: Review
+  follows from what you said in Plan.
+- 📥 **Your attention goes to the gates.** Run several sessions at once, each in its own worktree. What
+  waits for you lands in one list.
+
+### ⚡ Fast track: just talk to Claude
+
+Not every change deserves a spec. A typo, a question about the code, an idea to try, a bug you
+already understand: choose **Fast track** when you create the session.
+
+It is the equivalent of **a normal Claude Code session**: you ask, Claude does it. No phases, no
+documents, nothing to approve. You still get what Buli adds around it: a worktree if you want
+one, the changes, the terminal, and a conversation that survives a restart.
+
+| | 🔁 SDLC | ⚡ Fast track |
+|---|---|---|
+| **Good for** | A feature, a risky change, anything you will have to explain later | A quick fix, a question, an experiment |
+| **How it goes** | Five phases, four approvals | A conversation |
+| **What is left** | The code, and why it is that way | The code |
+| **When Claude can edit** | From Build | Right away |
+
+Not sure? If you could describe the whole change in one sentence, take the fast track.
+
+### Where it stops, and where you come in
+
+The playbook covers more than Buli does. It goes on to deployment pipelines and to agents that watch
+production and write the next intent. Buli stops when the branch is shipped: the way you deploy and
+monitor is yours to plug in.
+
+The phases are a starting point too. Yours may be Plan, Build, Ship, or have a security review
+in the middle. Run `/change-phases` in Claude Code and describe your process. The instructions Claude
+gets in each phase are in [`phases.rs`](crates/buli-daemon/src/phases.rs), in plain English.
+
 ## ✨ What you start with
 
 <table>
@@ -61,7 +140,7 @@ There is no plugin store and no extension API to wait for. The extension API is 
     <td width="50%" valign="top">
       <img alt="Review: the findings Claude reported on its own changes" src=".github/assets/review.png"><br />
       <strong>🚦 Sessions with phases</strong><br />
-      <sub>Plan, Design, Build, Review, Summary. Claude asks to move on, and you approve. Or skip the phases and just talk</sub>
+      <sub>Plan, Design, Build, Review, Summary. Claude asks to move on, and you approve. Or take the fast track and just talk</sub>
     </td>
     <td width="50%" valign="top">
       <img alt="The Git Tree module: commits, branches and worktrees" src=".github/assets/git.png"><br />
