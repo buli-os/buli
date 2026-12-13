@@ -17,6 +17,8 @@ export interface Project {
   icon?: string | null;
   /** Files copied from the repository into each new worktree, one gitignore-like pattern per line. Null: the default. */
   worktreeCopy?: string | null;
+  /** How the project's brain is kept. Null: the default (auto, after 3 minutes). */
+  brain?: { mode?: "auto" | "manual" | "off"; delayMin?: number } | null;
 }
 
 /** What a new worktree gets when neither its space nor its project sets a list (mirrors the daemon). */
@@ -157,7 +159,7 @@ export interface JournalItem {
   sessionId: string;
   seq: number;
   ts: number;
-  kind: "user" | "text" | "tool_use" | "tool_result" | "system" | "artifact" | "question" | "gate" | "permission" | "error" | "result";
+  kind: "user" | "text" | "tool_use" | "tool_result" | "system" | "artifact" | "question" | "gate" | "permission" | "error" | "result" | "brain";
   phase: Phase | null;
   /** Follow-up thread id; null for the phased conversation. */
   thread?: string | null;

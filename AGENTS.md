@@ -40,6 +40,7 @@ A change usually goes **migration → daemon method → `src/types.ts` → UI �
 | Which agent CLIs are known | `crates/buli-daemon/src/agents_detect.rs`, `src/components/Settings.tsx` |
 | An RPC method | `crates/buli-daemon/src/api.rs`, or a module's `methods` and `dispatch` |
 | The database | `MIGRATIONS` in `crates/buli-daemon/src/store.rs` |
+| The project brain (what Claude remembers between sessions) | `crates/buli-daemon/src/brain.rs`, `src/components/BrainPane.tsx`, `src/components/BrainChip.tsx` |
 | Worktrees, branches, commits, shipping | `crates/buli-daemon/src/git.rs`, `ship.rs` |
 | Routines | `crates/buli-daemon/src/sched.rs`, `src/automations.ts` |
 | Colours, type, spacing | The tokens at the top of `src/styles.css` |

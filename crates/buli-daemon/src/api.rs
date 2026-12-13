@@ -16,6 +16,9 @@ pub async fn dispatch(buli: &Core, method: &str, p: &Value) -> Result<Value> {
         }
         return (m.rpc)(buli, method, p).await;
     }
+    if method.starts_with("brain.") {
+        return crate::brain::rpc(buli, method, p).await;
+    }
     Ok(match method {
         "snapshot" => buli.snapshot()?,
         "daemon.info" => json!({ "version": env!("CARGO_PKG_VERSION"), "startedAt": buli.started_at, "agents": buli.agents.active_count(), "dataDir": buli.data_dir }),

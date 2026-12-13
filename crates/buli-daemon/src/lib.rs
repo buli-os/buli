@@ -9,6 +9,7 @@ pub mod agents_detect;
 pub mod api;
 pub mod attachments;
 pub mod attention;
+pub mod brain;
 pub mod custom_commands;
 pub mod domain;
 pub mod ephemeral;
@@ -64,6 +65,8 @@ pub struct Buli {
     /// Outgoing HTTP, for the integrations (OAuth and remote MCP servers).
     pub http: reqwest::Client,
     pub oauth: integrations::OAuthState,
+    /// Projects whose brain a curator is updating right now.
+    pub brain_busy: parking_lot::Mutex<std::collections::HashSet<String>>,
 }
 
 pub type Core = Arc<Buli>;
@@ -85,6 +88,7 @@ impl Buli {
             started_at: util::now_ms(),
             http: reqwest::Client::builder().user_agent(concat!("buli/", env!("CARGO_PKG_VERSION"))).connect_timeout(std::time::Duration::from_secs(10)).build()?,
             oauth: integrations::OAuthState::default(),
+            brain_busy: Default::default(),
         });
         buli.recover_after_restart()?;
         buli.purge_old_attachments();

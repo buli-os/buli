@@ -31,11 +31,27 @@ if (arg("--output-format") === "json") {
   process.stdin.on("end", () => {
     if (process.env.FAKE_PROMPT_DUMP) fs.writeFileSync(process.env.FAKE_PROMPT_DUMP, input);
     const failed = input.includes("[[fail]]");
-    const result = failed ? "Not logged in" : process.env.FAKE_COMMIT_MSG ?? "```\nfeat(git): update staged files.\n```";
+    const system = arg("--system-prompt") ?? "";
+    let result = failed ? "Not logged in" : process.env.FAKE_COMMIT_MSG ?? "```\nfeat(git): update staged files.\n```";
+    if (!failed && system.includes("keeper of a project's brain")) result = keepBrain(input);
     console.log(JSON.stringify({ type: "result", subtype: failed ? "error" : "success", is_error: failed, result }));
     process.exit(0);
   });
   await new Promise(() => {}); // the rest of the script is the stream-json agent
+}
+// The brain's curator, run in the brain's folder: a line "remember: X" said by the user (or a
+// completion request) is added to BRAIN.md; anything else changes nothing.
+function keepBrain(input) {
+  const asked = /<request>\n([\s\S]+?)\n<\/request>/.exec(input)?.[1]?.trim();
+  const facts = asked ? [asked] : [...input.matchAll(/^User: .*?remember: (.+)$/gim)].map((m) => m[1].trim());
+  if (input.startsWith("Today is") && input.includes("Clean up the brain")) {
+    const f = path.join(process.cwd(), "BRAIN.md");
+    fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/\n{3,}/g, "\n\n") + "<!-- tidied -->\n");
+    return "SUMMARY: Tidied the brain";
+  }
+  if (!facts.length) return "Nothing durable here.\nSUMMARY: none";
+  fs.appendFileSync(path.join(process.cwd(), "BRAIN.md"), facts.map((f) => `- ${f}\n`).join(""));
+  return `Saved.\nSUMMARY: Remembered ${facts.join("; ")}`;
 }
 const resumeId = arg("--resume");
 const sessionId = resumeId ?? arg("--session-id") ?? crypto.randomUUID();

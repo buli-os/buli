@@ -330,6 +330,31 @@ const MIGRATIONS: &[&str] = &[
     ALTER TABLE sessions ADD COLUMN position REAL NOT NULL DEFAULT 0;
     UPDATE sessions SET position = -updated_at;
     "#,
+    // 20: a project's brain — Markdown files in the data folder, kept by a curator after the
+    // sessions. Each change it (or the user) makes is a commit there and a row here. A session
+    // remembers how far the curator has read it, and when the next pass is due. Existing sessions
+    // start as read: the brain begins with what is said from now on.
+    r#"
+    ALTER TABLE projects ADD COLUMN brain_json TEXT;
+    ALTER TABLE sessions ADD COLUMN brain_seq INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE sessions ADD COLUMN brain_due_at INTEGER;
+    UPDATE sessions SET brain_seq = last_seq;
+    CREATE TABLE brain_updates (
+      id TEXT PRIMARY KEY,
+      project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+      session_id TEXT REFERENCES sessions(id) ON DELETE SET NULL,
+      journal_seq INTEGER,
+      source TEXT NOT NULL,
+      commit_sha TEXT NOT NULL,
+      summary TEXT NOT NULL,
+      files_json TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'applied',
+      cost_usd REAL,
+      created_at INTEGER NOT NULL
+    );
+    CREATE INDEX brain_updates_project ON brain_updates(project_id, created_at);
+    CREATE INDEX sessions_brain_due ON sessions(brain_due_at) WHERE brain_due_at IS NOT NULL;
+    "#,
 ];
 
 /// Marks a migration that rebuilds a table: it runs with foreign keys off, and is kept only if

@@ -20,7 +20,7 @@ impl Buli {
     // ------------------------------------------------------------------ snapshot
 
     pub fn snapshot(&self) -> Result<Value> {
-        let projects = self.store.rows("SELECT id, name, org, icon, worktree_copy FROM projects ORDER BY position, created_at", &[])?;
+        let projects = self.store.rows("SELECT id, name, org, icon, worktree_copy, brain_json FROM projects ORDER BY position, created_at", &[])?;
         let mut families = self.store.rows(
             "SELECT id, project_id, name, icon, kind, repo_path, context, sentry_project, tickets_sync_json, worktree_copy FROM spaces ORDER BY position, created_at",
             &[],
@@ -156,6 +156,7 @@ impl Buli {
         }
         self.store.exec("DELETE FROM projects WHERE id = ?", &[json!(id)])?;
         self.project_env_forget(id);
+        self.brain_forget(id);
         self.changed();
         Ok(())
     }
@@ -546,6 +547,8 @@ impl Buli {
         self.runs.stop_for_session(self, id);
         self.sim_release(id);
         self.store.exec("UPDATE sessions SET archived_at = ? WHERE id = ?", &[json!(now_ms()), json!(id)])?;
+        // The conversation is over: what it taught goes to the brain now.
+        self.brain_schedule(id, Some(0));
         self.changed();
         Ok(())
     }
@@ -568,6 +571,7 @@ impl Buli {
         self.agents.stop(id);
         self.mark_interrupted(id)?;
         self.store.exec("UPDATE sessions SET status = 'done', unread = 0, updated_at = ? WHERE id = ?", &[json!(now_ms()), json!(id)])?;
+        self.brain_schedule(id, Some(0));
         self.changed();
         Ok(())
     }

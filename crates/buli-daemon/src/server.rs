@@ -159,6 +159,7 @@ pub async fn serve(buli: Core, port: u16) -> Result<(SocketAddr, tokio::task::Jo
             tokio::time::sleep(std::time::Duration::from_secs(20)).await;
             n += 1;
             ticker.automations_tick().await;
+            ticker.brain_tick();
             if n % 3 == 0 {
                 ticker.reap_idle();
             }

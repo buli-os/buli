@@ -9,7 +9,7 @@ describe("buildCommands", () => {
   });
   it("takes the list from the CLI, including skills it does not know", () => {
     const c = buildCommands(["compact", "my-skill", "cost"], []);
-    expect(c.map((x) => x.name)).toEqual(["clear", "model", "plan", "compact", "my-skill", "cost"]);
+    expect(c.map((x) => x.name)).toEqual(["clear", "model", "plan", "brain", "compact", "my-skill", "cost"]);
     expect(c.find((x) => x.name === "my-skill")?.description).toBe("Run this command or skill");
     expect(c.find((x) => x.name === "compact")?.args).toBe("[instructions]");
   });

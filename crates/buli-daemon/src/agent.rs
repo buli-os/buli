@@ -194,6 +194,7 @@ impl Buli {
         let working = self.store.scalar_i64("SELECT COUNT(*) FROM turns WHERE session_id = ? AND status = 'running'", &[json!(session_id)])? > 0
             && self.agents.procs.lock().contains_key(session_id);
         let when_busy = if working { when_busy } else { None };
+        self.brain_postpone(session_id);
         let body = [Some(text.to_string()).filter(|t| !t.is_empty()), crate::attachments::excerpt_block(excerpts), crate::attachments::wire_block(attachments)]
             .into_iter()
             .flatten()
@@ -404,6 +405,14 @@ impl Buli {
         let resumed = s["providerStarted"].as_i64().unwrap_or(0) == 1;
         // An ephemeral chat gets nothing of Buli, of the project or of the user's Claude Code setup.
         let ephemeral = s["surface"] == "ephemeral";
+        // The project's brain: its entry file in the prompt, its folder readable.
+        let brain = if !ephemeral && self.brain_prompt(&s).is_some() {
+            // Created on first use, so a new project's first session already reads the seed.
+            let _ = self.brain_ensure(s["projectId"].as_str().unwrap_or_default()).await;
+            self.brain_prompt(&s)
+        } else {
+            None
+        };
         let (mcp, allowed) = if ephemeral { (json!({ "mcpServers": {} }), vec!["WebSearch".to_string()]) } else { self.mcp_config(&s) };
         let mode_key = s["permissionMode"].as_str().unwrap_or("ask");
         let mut mode = MODES.iter().find(|(k, _)| *k == mode_key).map(|(_, v)| *v).unwrap_or("manual");
@@ -428,7 +437,11 @@ impl Buli {
                     with_sim["simulator"] = json!(self.sim_tools_enabled(&s));
                     with_sim
                 }) + &self.sentry_prompt(s["spaceId"].as_str().unwrap_or_default()).unwrap_or_default()
+                    + brain.as_ref().map(|(p, _)| p.as_str()).unwrap_or_default()
             }]);
+        if let Some((_, dir)) = &brain {
+            cmd.arg("--add-dir").arg(dir);
+        }
         if ephemeral {
             // Claude Code's own ephemeral mode: no transcript on disk, so nothing to resume or to
             // find later. Safe mode leaves out CLAUDE.md, skills, plugins, hooks and the user's
@@ -924,6 +937,9 @@ impl Buli {
                 self.expire_permissions(sid)?;
                 self.recompute_status(sid)?;
                 self.automation_finish(sid, if is_error { "failed" } else { "success" }, &text);
+                if !is_error && !was_interrupt {
+                    self.brain_schedule(sid, None);
+                }
                 self.name_session_fallback(sid);
                 if self.release_outbox(sid, was_interrupt)? {
                 } else if !was_interrupt && !is_error && self.review_missing(sid)? {

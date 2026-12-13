@@ -14,6 +14,7 @@ import { SessionView } from "./components/Session";
 import { Settings, type SettingsTab } from "./components/Settings";
 import { Sidebar, type Mode, type ProjectPane } from "./components/Sidebar";
 import { capability, ModulesProvider } from "./modules/host";
+import { INTERVIEW_MESSAGE, onOpenBrain } from "./brain";
 import { activeModules } from "./modules/registry";
 import type { ModuleCtx, OpenOptions, StartSession } from "./modules/types";
 import { liveSessions } from "./sessionActions";
@@ -106,6 +107,8 @@ function Shell() {
 
   // A tab asked for (Run, a shortcut, the simulator button) shows the side panel.
   useEffect(() => onAnySideOpen(() => patch({ rightOpen: true })), [patch]);
+  // The brain chip of a conversation opens its file in Settings.
+  useEffect(() => onOpenBrain(() => setSettings("brain")), []);
 
   // ---- Resolve the selection against what actually exists.
   const openSession = snap.sessions.find((s) => s.id === ui.sessionId);
@@ -451,7 +454,18 @@ function Shell() {
         />
       )}
       {newProject && <NewProject onCreate={createProject} onClose={() => setNewProject(false)} />}
-      {settings && <Settings initialTab={settings} currentProject={project.id} onClose={() => setSettings(null)} onProjectDeleted={(id) => id === project.id && patch({ projectId: undefined, mode: "home" })} />}
+      {settings && (
+        <Settings
+          initialTab={settings}
+          currentProject={project.id}
+          onClose={() => setSettings(null)}
+          onProjectDeleted={(id) => id === project.id && patch({ projectId: undefined, mode: "home" })}
+          onInterview={() => {
+            setSettings(null);
+            setNewSession({ title: "Brain interview", firstMessage: INTERVIEW_MESSAGE, editMessage: true });
+          }}
+        />
+      )}
     </div>
     </ModulesProvider>
   );

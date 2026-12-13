@@ -262,6 +262,7 @@ export function SessionView({
   const resume = () => act(rpc("session.resume", { id: ws.id }));
   const command = (name: string) => {
     if (name === "clear") act(rpc("session.clear", { id: ws.id }), "Context cleared");
+    else if (name === "brain") act(rpc("brain.run", { sessionId: ws.id }), "Updating the brain…");
   };
 
   const commands = useMemo(() => buildCommands(info.data?.meta?.slashCommands, info.data?.meta?.terminalSlashCommands, info.data?.customCommands), [info.data?.meta, info.data?.customCommands]);

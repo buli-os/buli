@@ -15,6 +15,7 @@ const known: Record<string, Omit<SlashCommand, "name">> = {
   clear: { description: "Start Claude from a fresh context (history stays visible)", local: true },
   model: { description: "Set the model for this session", args: "[opus|fable|sonnet|haiku]", local: true },
   plan: { description: "Plan mode: research and propose before editing", local: true },
+  brain: { description: "Update the project's brain from this conversation now", local: true },
   compact: { description: "Summarize the conversation to free up context", args: "[instructions]" },
   context: { description: "Show current context usage" },
   cost: { description: "Show token usage and cost for this session" },
@@ -39,7 +40,7 @@ export interface CustomCommand {
 
 export function buildCommands(fromCli: string[] | undefined, terminal: string[] | undefined, custom: CustomCommand[] = []): SlashCommand[] {
   const skip = new Set([...(terminal ?? []), ...terminalOnly]);
-  const names = new Set<string>(["clear", "model", "plan"]);
+  const names = new Set<string>(["clear", "model", "plan", "brain"]);
   for (const n of fromCli ?? ["compact", "context", "cost", "review", "init", "help"]) if (!skip.has(n) || known[n]?.local) names.add(n);
   // Read from disk, so they are there before the session's process starts and after it closes.
   const own = new Map(custom.map((c) => [c.name, c]));

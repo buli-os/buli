@@ -7,6 +7,7 @@ import { duration, groupTranscript, layoutQuestion, type ToolStep } from "../lib
 import { useStore } from "../store";
 import { phases, type Attachment, type Excerpt, type JournalItem, type Remember } from "../types";
 import { AttachmentChip } from "./AttachmentChip";
+import { BrainChip } from "./BrainChip";
 import { Markdown } from "./Markdown";
 
 const toolIcon = { read: FileText, edit: FilePen, bash: Terminal, search: Search, other: Wrench, note: Wrench, asked: ShieldQuestion };
@@ -222,6 +223,8 @@ function Row({ it, missing, onOpenArtifact, onResume }: { it: JournalItem; missi
         </div>
       );
     }
+    case "brain":
+      return <BrainChip it={it} />;
     case "permission":
       return <PermissionCard it={it} />;
     case "question":

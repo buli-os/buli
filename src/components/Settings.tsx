@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Blocks, Bot, ChartColumn, Check, FolderKanban, Power, RefreshCw, SlidersHorizontal, Terminal, Trash2, X } from "lucide-react";
+import { Blocks, Bot, Brain, ChartColumn, Check, FolderKanban, Power, RefreshCw, SlidersHorizontal, Terminal, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { rpc } from "../api";
 import { ago, dateLabel, tokens } from "../lib";
@@ -9,13 +9,15 @@ import { DEFAULT_WORKTREE_COPY, permissionModes, type AgentRow, type AgentStatus
 import { InlineText } from "./Markdown";
 import { COMPACT_WINDOWS } from "./ContextView";
 import { ProjectMark, projectIconFromFile } from "./Sidebar";
+import { BrainPane } from "./BrainPane";
 
-export type SettingsTab = "agents" | "usage" | "projects" | "modules" | "general";
+export type SettingsTab = "agents" | "usage" | "projects" | "brain" | "modules" | "general";
 
 const nav: { id: SettingsTab; label: string; icon: typeof Bot }[] = [
   { id: "agents", label: "Agents", icon: Bot },
   { id: "usage", label: "Usage", icon: ChartColumn },
   { id: "projects", label: "Projects", icon: FolderKanban },
+  { id: "brain", label: "Brain", icon: Brain },
   { id: "modules", label: "Modules", icon: Blocks },
   { id: "general", label: "General", icon: SlidersHorizontal },
 ];
@@ -27,7 +29,7 @@ const knownAgents = [
   { id: "opencode", name: "OpenCode", vendor: "SST", install: "curl -fsSL https://opencode.ai/install | bash", supported: false },
 ];
 
-export function Settings({ initialTab, currentProject, onClose, onProjectDeleted }: { initialTab?: SettingsTab; currentProject: string; onClose: () => void; onProjectDeleted: (id: string) => void }) {
+export function Settings({ initialTab, currentProject, onClose, onProjectDeleted, onInterview }: { initialTab?: SettingsTab; currentProject: string; onClose: () => void; onProjectDeleted: (id: string) => void; onInterview: () => void }) {
   const [tab, setTab] = useState<SettingsTab>(initialTab ?? "agents");
   const { snap } = useStore();
 
@@ -61,6 +63,7 @@ export function Settings({ initialTab, currentProject, onClose, onProjectDeleted
           {tab === "agents" && <AgentsPane />}
           {tab === "usage" && <UsagePane onConnect={() => setTab("agents")} />}
           {tab === "projects" && <ProjectsPane currentProject={currentProject} onProjectDeleted={onProjectDeleted} />}
+          {tab === "brain" && <BrainPane currentProject={currentProject} onInterview={onInterview} />}
           {tab === "modules" && <ModulesPane />}
           {tab === "general" && <GeneralPane />}
         </div>

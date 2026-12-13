@@ -166,6 +166,7 @@ And the rest of the base:
 
 - ♻️ **Nothing is lost**: a background daemon owns the sessions. Close the window, agents keep working
 - ✋ **Permissions**: ask each time, accept edits, or let Claude decide, with "always allow" rules per project
+- 🧠 **Brain**: each project keeps what its sessions taught, in Markdown files Claude updates after a conversation. Every change can be reverted
 - ⏰ **Automations**: a prompt on a schedule, such as a nightly test run or a morning digest
 - 🖥️ **Side panel**: changes, files, terminal, an in-app browser
 - 📱 **iOS Simulator**: you and Claude drive the same one
